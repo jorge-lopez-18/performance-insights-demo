@@ -1,0 +1,17 @@
+<div class="page-header">
+  <h1>Reports</h1>
+  <p>Demo report catalog &mdash; generation is not implemented in this portfolio piece.</p>
+</div>
+
+<div class="program-grid">
+  @for (r of reports; track r.title) {
+    <mat-card class="section-card program-card">
+      <div class="program-head">
+        <h2>{{ r.title }}</h2>
+        <mat-icon>{{ r.icon }}</mat-icon>
+      </div>
+      <p class="program-desc">{{ r.description }}</p>
+      <button mat-stroked-button (click)="runReport()">Run report</button>
+    </mat-card>
+  }
+</div>

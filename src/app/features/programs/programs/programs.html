@@ -1,0 +1,23 @@
+<div class="page-header">
+  <h1>Programs</h1>
+  <p>Academic, scholarship and outreach programs currently offered.</p>
+</div>
+
+<div class="program-grid">
+  @for (p of programs; track p.id) {
+    <mat-card class="section-card program-card">
+      <div class="program-head">
+        <h2>{{ p.name }}</h2>
+        <span class="status-chip" [class]="p.status">{{ p.status }}</span>
+      </div>
+      <mat-chip-set>
+        <mat-chip>{{ p.type }}</mat-chip>
+      </mat-chip-set>
+      <p class="program-desc">{{ p.description }}</p>
+      <div class="program-footer">
+        <mat-icon>groups</mat-icon>
+        <span>{{ p.studentCount }} students enrolled</span>
+      </div>
+    </mat-card>
+  }
+</div>

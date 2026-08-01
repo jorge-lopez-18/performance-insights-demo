@@ -1,0 +1,60 @@
+@if (professional) {
+  <a mat-button routerLink="/professionals" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Back to professionals
+  </a>
+
+  <div class="page-header">
+    <h1>{{ professional.firstName }} {{ professional.lastName }}</h1>
+    <p>{{ professional.role }} &middot; {{ getProgramLabel(professional.programId) }}</p>
+  </div>
+
+  <div class="detail-grid">
+    <mat-card class="section-card">
+      <h2>Staff profile</h2>
+      <dl class="detail-list">
+        <dt>Status</dt>
+        <dd><span class="status-chip" [class]="professional.status">{{ professional.status }}</span></dd>
+        <dt>Specialty</dt>
+        <dd>{{ professional.specialty }}</dd>
+        <dt>Email</dt>
+        <dd>{{ professional.email }}</dd>
+        <dt>Hire date</dt>
+        <dd>{{ professional.hireDate }}</dd>
+      </dl>
+    </mat-card>
+
+    <mat-card class="section-card">
+      <h2>Assigned services</h2>
+      @if (assignedServices.length) {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Student</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of assignedServices; track s.id) {
+              <tr>
+                <td>{{ s.title }}</td>
+                <td>{{ s.studentName }}</td>
+                <td>{{ s.date }}</td>
+                <td><span class="status-chip" [class]="s.status">{{ s.status }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="empty-hint">No services assigned yet.</p>
+      }
+    </mat-card>
+  </div>
+} @else {
+  <div class="page-header">
+    <h1>Professional not found</h1>
+    <p><a routerLink="/professionals">Return to the professionals list</a>.</p>
+  </div>
+}

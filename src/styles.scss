@@ -1,0 +1,411 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$chartreuse-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+:root {
+  // Custom brand palette for this demo (white body, black left nav, green
+  // accents), used by our own shell/layout components alongside Angular
+  // Material's theme variables.
+  --pi-bg: #ffffff;
+  --pi-surface: #ffffff;
+  --pi-surface-alt: #f2f6f4;
+  --pi-border: #e1e8e4;
+  --pi-green: #16a34a;
+  --pi-green-dark: #15803d;
+  --pi-green-light: #22c55e;
+  --pi-text: #142019;
+  --pi-text-muted: #5c6b64;
+
+  // The left sidenav always stays black, independent of the light body theme.
+  --pi-sidenav-bg: #0a0f0c;
+  --pi-sidenav-border: #1d2622;
+  --pi-sidenav-text: #e7efec;
+  --pi-sidenav-text-muted: #93a49c;
+  --pi-sidenav-active-bg: rgba(34, 197, 94, 0.2);
+  --pi-sidenav-active-text: #4ade80;
+}
+
+body {
+  // The back-office demo uses a white body with a black sidenav and green accents.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--pi-bg);
+  color: var(--pi-text);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family:
+    'Roboto',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Shared back-office page building blocks, reused across feature pages.  */
+/* ---------------------------------------------------------------------- */
+
+.page-header {
+  margin-bottom: 20px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--pi-text);
+  }
+
+  p {
+    margin: 0;
+    color: var(--pi-text-muted);
+    font-size: 13px;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px !important;
+  background: var(--pi-surface) !important;
+  color: var(--pi-text) !important;
+  border: 1px solid var(--pi-border);
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.06);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: var(--pi-green);
+    box-shadow: 0 4px 12px rgba(16, 24, 20, 0.1);
+  }
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.16);
+  color: var(--pi-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--pi-text-muted);
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-card,
+.recent-card,
+.section-card {
+  padding: 18px 20px !important;
+  background: var(--pi-surface) !important;
+  color: var(--pi-text) !important;
+  border: 1px solid var(--pi-border);
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.06);
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--pi-text);
+  }
+}
+
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
+
+.recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.data-table,
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    text-align: left;
+    color: var(--pi-text-muted);
+    font-weight: 500;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--pi-border);
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--pi-border);
+    color: var(--pi-text);
+  }
+
+  tbody tr:hover {
+    background: var(--pi-surface-alt);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-transform: capitalize;
+  background: rgba(159, 179, 171, 0.18);
+  color: var(--pi-text-muted);
+
+  &.active,
+  &.completed,
+  &.paid {
+    background: rgba(34, 197, 94, 0.18);
+    color: var(--pi-green-light);
+  }
+
+  &.scheduled,
+  &.pending {
+    background: rgba(250, 204, 21, 0.16);
+    color: #facc15;
+  }
+
+  &.inactive,
+  &.cancelled,
+  &.overdue,
+  &.graduated {
+    background: rgba(248, 113, 113, 0.14);
+    color: #f87171;
+  }
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 320px;
+}
+
+.table-card {
+  background: var(--pi-surface);
+  border: 1px solid var(--pi-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.06);
+  overflow: hidden;
+
+  table {
+    background: transparent;
+  }
+
+  .mat-mdc-header-row {
+    background: var(--pi-surface-alt);
+  }
+
+  .mat-mdc-row {
+    cursor: pointer;
+    background: transparent;
+
+    &:hover {
+      background: var(--pi-surface-alt);
+    }
+  }
+
+  th.mat-mdc-header-cell {
+    color: var(--pi-text-muted);
+    border-bottom-color: var(--pi-border);
+  }
+
+  td.mat-mdc-cell {
+    color: var(--pi-text);
+    border-bottom-color: var(--pi-border);
+  }
+
+  .mat-mdc-paginator {
+    background: transparent;
+    color: var(--pi-text-muted);
+  }
+}
+
+.spacer-flex {
+  flex: 1;
+}
+
+.back-link {
+  color: var(--pi-text-muted) !important;
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    color: var(--pi-text-muted);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 13px;
+  }
+}
+
+.empty-hint {
+  color: var(--pi-text-muted);
+  font-size: 13px;
+}
+
+.type-chips {
+  margin-bottom: 16px;
+
+  .mat-mdc-chip {
+    background: var(--pi-surface-alt) !important;
+    color: var(--pi-text) !important;
+  }
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 20, 0.06);
+
+  .mat-mdc-chip {
+    background: var(--pi-surface-alt) !important;
+    color: var(--pi-text-muted) !important;
+  }
+}
+
+.program-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.program-desc {
+  color: var(--pi-text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.program-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pi-green-light);
+  font-size: 13px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--pi-border);
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+  }
+}
+
+/* Dark-theme friendly Material form fields, used on list filter toolbars. */
+.mat-mdc-form-field {
+  --mat-sys-on-surface: var(--pi-text);
+  --mat-sys-on-surface-variant: var(--pi-text-muted);
+}
+

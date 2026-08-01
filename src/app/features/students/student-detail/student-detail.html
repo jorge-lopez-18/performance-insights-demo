@@ -1,0 +1,60 @@
+@if (student) {
+  <a mat-button routerLink="/students" class="back-link">
+    <mat-icon>arrow_back</mat-icon>
+    Back to students
+  </a>
+
+  <div class="page-header">
+    <h1>{{ student.firstName }} {{ student.lastName }}</h1>
+    <p>{{ getProgramLabel(student.programId) }} &middot; {{ student.gradeLevel }}</p>
+  </div>
+
+  <div class="detail-grid">
+    <mat-card class="section-card">
+      <h2>Student profile</h2>
+      <dl class="detail-list">
+        <dt>Status</dt>
+        <dd><span class="status-chip" [class]="student.status">{{ student.status }}</span></dd>
+        <dt>Advisor</dt>
+        <dd>{{ student.advisor }}</dd>
+        <dt>GPA</dt>
+        <dd>{{ student.gpa }}</dd>
+        <dt>Enrollment date</dt>
+        <dd>{{ student.enrollmentDate }}</dd>
+      </dl>
+    </mat-card>
+
+    <mat-card class="section-card">
+      <h2>Recent services</h2>
+      @if (studentServices.length) {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Professional</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of studentServices; track s.id) {
+              <tr>
+                <td>{{ s.title }}</td>
+                <td>{{ s.professionalName }}</td>
+                <td>{{ s.date }}</td>
+                <td><span class="status-chip" [class]="s.status">{{ s.status }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="empty-hint">No service records for this student yet.</p>
+      }
+    </mat-card>
+  </div>
+} @else {
+  <div class="page-header">
+    <h1>Student not found</h1>
+    <p><a routerLink="/students">Return to the students list</a>.</p>
+  </div>
+}

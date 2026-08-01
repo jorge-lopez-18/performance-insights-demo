@@ -1,0 +1,112 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #eafbf1, var(--pi-bg) 60%);
+  padding: 24px;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--pi-text);
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pi-green), var(--pi-green-dark));
+  color: #06120a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  strong {
+    font-size: 18px;
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--pi-text-muted);
+  }
+}
+
+.login-card {
+  width: 100%;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: var(--pi-surface);
+  color: var(--pi-text);
+  border: 1px solid var(--pi-border);
+  box-shadow: 0 8px 24px rgba(16, 24, 20, 0.08);
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+}
+
+.hint {
+  color: var(--pi-text-muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.submit-btn {
+  margin-top: 4px;
+  height: 44px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--pi-text-muted);
+  font-size: 12px;
+  margin: 18px 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--pi-border);
+  }
+
+  span {
+    padding: 0 10px;
+  }
+}
+
+.footnote {
+  color: var(--pi-text-muted);
+  font-size: 12px;
+  text-align: center;
+  margin: 0;
+}

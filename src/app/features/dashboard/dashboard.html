@@ -1,0 +1,74 @@
+<div class="page-header">
+  <h1>Overview</h1>
+  <p>Snapshot of student progress, staffing and service activity across all programs.</p>
+</div>
+
+<div class="kpi-grid">
+  @for (kpi of kpis; track kpi.label) {
+    <mat-card class="kpi-card" [routerLink]="kpi.route">
+      <div class="kpi-icon"><mat-icon>{{ kpi.icon }}</mat-icon></div>
+      <div class="kpi-body">
+        <span class="kpi-value">{{ kpi.value }}</span>
+        <span class="kpi-label">{{ kpi.label }}</span>
+      </div>
+    </mat-card>
+  }
+</div>
+
+<div class="charts-grid">
+  <mat-card class="chart-card">
+    <h2>Students by program</h2>
+    <div class="chart-wrap">
+      <canvas
+        baseChart
+        [type]="'bar'"
+        [data]="barChartData"
+        [options]="barChartOptions"
+      ></canvas>
+    </div>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <h2>Service status</h2>
+    <div class="chart-wrap">
+      <canvas
+        baseChart
+        [type]="'doughnut'"
+        [data]="doughnutChartData"
+        [options]="doughnutChartOptions"
+      ></canvas>
+    </div>
+  </mat-card>
+</div>
+
+<mat-card class="recent-card">
+  <div class="recent-header">
+    <h2>Recent services</h2>
+    <mat-chip-set>
+      <mat-chip>{{ pendingFinance }} finance items pending</mat-chip>
+    </mat-chip-set>
+  </div>
+
+  <table class="recent-table">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Student</th>
+        <th>Professional</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of recentServices; track s.id) {
+        <tr>
+          <td>{{ s.title }}</td>
+          <td>{{ s.studentName }}</td>
+          <td>{{ s.professionalName }}</td>
+          <td>{{ s.date }}</td>
+          <td><span class="status-chip" [class]="s.status">{{ s.status }}</span></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</mat-card>

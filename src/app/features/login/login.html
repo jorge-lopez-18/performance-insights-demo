@@ -1,0 +1,46 @@
+<div class="login-page">
+  <div class="login-panel">
+    <div class="brand">
+      <div class="brand-mark">PI</div>
+      <div class="brand-text">
+        <strong>Performance Insights</strong>
+        <span>Demo back-office</span>
+      </div>
+    </div>
+
+    <mat-card class="login-card">
+      <h1>Sign in</h1>
+      <p class="hint">
+        This is a mock sign-in for a portfolio demo &mdash; no real accounts are created or
+        checked. Enter anything, or use the demo button below.
+      </p>
+
+      <form (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" autocomplete="username" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" name="password" [ngModel]="password()" (ngModelChange)="password.set($event)" autocomplete="current-password" />
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" class="full-width submit-btn" type="submit">
+          Sign in
+        </button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+
+      <button mat-stroked-button class="full-width" type="button" (click)="continueAsDemo()">
+        <mat-icon>bolt</mat-icon>
+        Continue with demo account
+      </button>
+    </mat-card>
+
+    <p class="footnote">
+      Portfolio demo only &mdash; original UI recreation, no proprietary code or real data.
+    </p>
+  </div>
+</div>
